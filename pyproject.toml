@@ -1,0 +1,7 @@
+[project]
+name = "phang"
+version = "0.1.0"
+description = "Generate reports for phage genomes"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["loguru>=0.7.3", "polars>=1.38.1", "pydantic>=2.12.5"]
