@@ -3,26 +3,26 @@ import re
 
 from loguru import logger
 import polars as pl
-
 from src.app.utils.helpers import parse_fasta_file
-from src.app.utils.schemas import MultiFasta, SingleFasta
+from src.app.utils.schemas import MultiFasta, ConformConfig
 
 
 PHAGE_NAME_RE = re.compile(r"([A-Za-z0-9]+)$")
 
 
 class ConformMultiFasta:
-    def __init__(self, root_dir: str | Path) -> None:
-        self.root_dir = Path(root_dir)
+    def __init__(self, config: ConformConfig) -> None:
+        self.config = config
 
     def _find_files(self) -> list[Path]:
-        files = list(self.root_dir.rglob("*.fasta"))
+        files = list(self.config.root_dir.rglob("*.fasta"))
         if not files:
             logger.error("No .fasta files found in this folder")
             raise RuntimeError("No files of desired .fasta type found.")
         return [p.resolve() for p in files]
 
-    def _wrap_sequence(self, seq: str, width: int = 80) -> str:
+    def _wrap_sequence(self, seq: str) -> str:
+        width = self.config.wrap_width or 80
         return "\n".join(seq[i : i + width] for i in range(0, len(seq), width))
 
     def _extract_phage_name(self, header: str | None) -> str:
@@ -31,8 +31,8 @@ class ConformMultiFasta:
         m = PHAGE_NAME_RE.search(header.strip())
         return m.group(1) if m else "unknown"
 
-    def run(self, output_dir: str | Path) -> pl.LazyFrame:
-        output_dir = Path(output_dir)
+    def run(self) -> pl.LazyFrame:
+        output_dir = Path(self.config.output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
         out_fasta_path = output_dir / "output.fasta"
@@ -65,7 +65,7 @@ class ConformMultiFasta:
                             "InputFile": seq.path,
                             "InputFileSeq": seq.orig_id,
                             "OldHeader": seq.raw_header,
-                            "OrganismField": phage_name,
+                            "OrganismField": f"{self.config.organism_field}phage_name",
                         }
                     )
 

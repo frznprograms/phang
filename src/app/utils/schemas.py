@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from pathlib import Path
 
 
 class SingleFasta(BaseModel):
@@ -11,3 +12,18 @@ class SingleFasta(BaseModel):
 
 class MultiFasta(BaseModel):
     all_sequences: list[SingleFasta]
+
+
+class ConformConfig(BaseModel):
+    root_dir: Path
+    output_dir: Path
+    wrap_width: int
+    organism_field: str
+
+
+class PharokkaConfig(BaseModel):
+    input: str
+    output: str
+    database: str
+    threads: int
+    force: bool
