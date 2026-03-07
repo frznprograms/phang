@@ -4,7 +4,7 @@ import re
 from loguru import logger
 import polars as pl
 from src.app.utils.helpers import parse_fasta_file
-from src.app.utils.schemas import MultiFasta, ConformConfig
+from src.app.utils.schemas import ConformConfig, MultiFasta
 
 
 PHAGE_NAME_RE = re.compile(r"([A-Za-z0-9]+)$")
@@ -76,3 +76,14 @@ class ConformMultiFasta:
         df.write_csv(ref_path, separator="\t")
 
         return df.lazy()
+
+
+if __name__ == "__main__":
+    conform_config = ConformConfig(
+        root_dir="~/Downloads/multi_fasta_example",
+        output_dir="output/",
+        # wrap_width=80,
+        # organism_field="seanpang",
+    )
+    c = ConformMultiFasta(config=conform_config)
+    c.run()

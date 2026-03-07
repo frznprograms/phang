@@ -9,3 +9,9 @@ dependencies = [
     "polars>=1.38.1",
     "pydantic>=2.12.5",
 ]
+
+[pytest]
+markers =
+  slow: mark test as slow
+  integration: mark test as an integration test
+  unit: mark test as a unit test
