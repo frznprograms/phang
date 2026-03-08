@@ -29,26 +29,31 @@ class ConformMultiFasta:
                 multi_fasta: MultiFasta = parse_fasta_file(path=file_path)
 
                 for seq in multi_fasta.all_sequences:
-                    cleaned_sequence = self._wrap_sequence(seq.sequence)
-                    # write FASTA record
-                    out_f.write(
-                        f">Seq{seq_id} {self.config.organism_field}{seq.raw_header}".rstrip()
-                        + "\n"
-                    )
-                    out_f.write(cleaned_sequence)
-                    out_f.write("\n")
-                    out_f.write("\n")
+                    try:
+                        cleaned_sequence = self._wrap_sequence(seq.sequence)
+                        # write FASTA record
+                        out_f.write(
+                            f">Seq{seq_id} [organism={self.config.organism_field}{seq.raw_header}]".rstrip()
+                            + "\n"
+                        )
+                        out_f.write(cleaned_sequence)
+                        out_f.write("\n")
+                        out_f.write("\n")
 
-                    rows.append(
-                        {
-                            "SeqId": seq_id,
-                            "InputFile": seq.path,
-                            "OldHeader": seq.raw_header,
-                            "OrganismField": f"{self.config.organism_field}",
-                        }
-                    )
+                        rows.append(
+                            {
+                                "SeqId": seq_id,
+                                "InputFile": seq.path,
+                                "OldHeader": seq.raw_header,
+                                "OrganismField": f"{self.config.organism_field}",
+                            }
+                        )
 
-                    logger.debug(f"Processed sequence {seq_id} successfully.")
+                        logger.debug(f"Processed sequence {seq_id} successfully.")
+                    except Exception as e:
+                        logger.warning(f"Error writing fasta output at seq {seq_id}")
+                        raise e
+
                     seq_id += 1
 
         df = pl.DataFrame(rows)
