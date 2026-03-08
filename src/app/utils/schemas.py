@@ -4,9 +4,7 @@ from pathlib import Path
 
 class SingleFasta(BaseModel):
     path: str
-    orig_id: int
     raw_header: str
-    header_in_brackets: str
     sequence: str
 
 
@@ -17,8 +15,8 @@ class MultiFasta(BaseModel):
 class ConformConfig(BaseModel):
     root_dir: Path
     output_dir: Path
-    wrap_width: int
-    organism_field: str
+    wrap_width: int = 80
+    organism_field: str = "Acinetobacter_phage_"
 
 
 class PharokkaConfig(BaseModel):

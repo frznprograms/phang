@@ -1,12 +1,19 @@
 from pathlib import Path
-import re
 
+from loguru import logger
 from src.app.utils.schemas import MultiFasta, SingleFasta
+
+
+def find_files(dir) -> list[Path]:
+    files = list(dir.expanduser().rglob("*.fasta"))
+    if not files:
+        logger.error("No .fasta files found in this folder")
+        raise RuntimeError("No files of desired .fasta type found.")
+    return [p.resolve() for p in files]
 
 
 def parse_fasta_file(path: Path) -> MultiFasta:
     raw_header: str = ""
-    header_in_brackets: str = ""
     seq_parts: list[str] = []
 
     res = []
@@ -22,16 +29,11 @@ def parse_fasta_file(path: Path) -> MultiFasta:
                     res.append(
                         SingleFasta(
                             path=str(path.resolve()),
-                            orig_id=int(raw_header[1:5]),
                             raw_header=raw_header,
-                            header_in_brackets=header_in_brackets,
                             sequence="".join(seq_parts),
                         )
                     )
                 raw_header = line[1:].strip()  # ignore the >
-                find_brackets_regex = re.compile(r"\[(.*?)\]")
-                m = find_brackets_regex.search(raw_header)
-                header_in_brackets = m.group(1) if m else ""
                 seq_parts = []
             else:
                 seq_parts.append(line)
@@ -41,11 +43,9 @@ def parse_fasta_file(path: Path) -> MultiFasta:
             res.append(
                 SingleFasta(
                     path=str(path.resolve()),
-                    orig_id=int(raw_header[1:5]),
                     raw_header=raw_header,
-                    header_in_brackets=header_in_brackets,
                     sequence="".join(seq_parts),
                 )
             )
 
-        return MultiFasta(res)
+    return MultiFasta(all_sequences=res)
