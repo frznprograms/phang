@@ -1,13 +1,8 @@
-#!bin/bash/
-
-# uv preparation
-uv venv .venv --python 3.12
-uv sync
-
-source .venv/bin/activate
+#!/usr/bin/env bash
 
 # create directory for use by pharokka
 mkdir db/
+mkdir output/
 
 # prepare pharokka environment
 conda config --add channels defaults

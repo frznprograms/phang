@@ -209,3 +209,12 @@ __marimo__/
 # AI
 .claude
 AGENTS.md
+
+# MacOS rubbish
+*.DS_Store
+
+# Pharokka DB
+db/
+
+# Output files
+output/

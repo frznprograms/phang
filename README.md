@@ -2,34 +2,30 @@
 
 ## Background
 
-In modern research, genomic sequencing for Phages comes in many inconsistent formats. To our knowledge, there is no unified code/library/package that handles common Phage genome manipulation and basic analysis on behalf of users. To address this loophole and source of frustration in many workflows, we present Phang - a webpage with API support to assist researchers around the world.
+Phang is an end-to-end bioinformatics pipeline designed to give researchers and clinicians a complete genomic picture of novel phages. Starting from an input fasta sequence, the pipeline **automates three major deliverables**:
+
+1. Auto-formatted NCBI BankIt submission package: a single multi-fasta and five feature tables
+2. Clinical Report Card: a structured preliminary therapeutic suitability assessment for phage therapy contexts
+3. Detailed Research Report: a comprehensive genomic characterisation document for novel phages
 
 ## Authors
 
 1. Shane Bharathan, NUS Data Science
 2. Sean Pang, NTU Biological Sciences
 
+Supervised by: Prof. Eric Yap Peng Huat, NTU Biological Sciences
+
+
 ## Set Up
 
 While we provide a user interface on our website, we offer an easy-to-use API in Python to support users who prefer to interact with the sequences on a more granular level.
 
-This project uses the `uv` package manager, a lightning-fast package manager written in Rust. If you do not have it installed, please install the appropriate version for your operating system at this [download site](https://docs.astral.sh/uv/getting-started/installation/). Then run:
+We also require an installation of `conda`. We are aware that faster package managers like `uv` exist, but many established libraries for bioinformatic research are `conda`-dependent. For our project, we recommend using `miniconda` to maintain only the needed packages. Please refer to this [website](https://www.anaconda.com/docs/getting-started/miniconda/install) for more information.
 
-```{bash}
-uv venv
-uv sync
-```
-And that's it! For those who prefer to use pip instead, we also provide a `requirements.txt` file too:
+The exact set up can be found in `scripts/init.sh`. You may run this shell script as an alternative to running the commands yourself.
 
-```{bash}
-uv venv
-uv pip install -r requirements.txt
-```
-After running either of the above, activate your Python environment as per usual:
-
-```{bash}
-source .venv/bin/activate
-```
+>> [!NOTE]
+> Some programs like `pharo.py` which depend on Pharokka require installations in specific locations. We recommend using the defaults, but just take note that if you change the location of your downloads some code may break.
 
 ## Running the Pipeline
 
