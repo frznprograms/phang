@@ -25,7 +25,7 @@ class ConformMultiFasta:
         seq_id = 1
 
         with out_fasta_path.open("w", encoding="utf-8") as out_f:
-            for file_path in find_files(self.config.root_dir):
+            for file_path in find_files(self.config.input_dir):
                 multi_fasta: MultiFasta = parse_fasta_file(path=file_path)
 
                 for seq in multi_fasta.all_sequences:
@@ -64,8 +64,8 @@ class ConformMultiFasta:
 
 if __name__ == "__main__":
     conform_config = ConformConfig(
-        root_dir="~/Downloads/test_fasta/",
-        output_dir="output/",
+        input_dir=Path("~/Downloads/test_fasta/"),
+        output_dir=Path("output/"),
         wrap_width=80,
         organism_field="seanpang_",
     )

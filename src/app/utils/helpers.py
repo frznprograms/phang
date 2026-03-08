@@ -1,7 +1,18 @@
 from pathlib import Path
+import subprocess
 
 from loguru import logger
+
 from src.app.utils.schemas import MultiFasta, SingleFasta
+
+
+def run_single(cmd: list[str], fasta: Path):
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        logger.success(f"Completed pharokka for: {fasta.stem}")
+    except subprocess.CalledProcessError as e:
+        logger.warning(f"Pharokka failed for {fasta.stem}. Skipping...")
+        logger.error(e)
 
 
 def find_files(dir) -> list[Path]:

@@ -1,5 +1,6 @@
-from pydantic import BaseModel
 from pathlib import Path
+
+from pydantic import BaseModel
 
 
 class SingleFasta(BaseModel):
@@ -13,15 +14,15 @@ class MultiFasta(BaseModel):
 
 
 class ConformConfig(BaseModel):
-    root_dir: Path
-    output_dir: Path
+    input_dir: Path
+    output_dir: Path = Path("output/")
     wrap_width: int = 80
     organism_field: str = "Acinetobacter_phage_"
 
 
 class PharokkaConfig(BaseModel):
-    input: str
-    output: str
-    database: str
-    threads: int
-    force: bool
+    input_dir: Path
+    output_dir: Path = Path("output/")
+    database: str = "db/"
+    threads: int = 4
+    force: bool = True
