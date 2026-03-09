@@ -15,8 +15,8 @@ def run_single(cmd: list[str], fasta: Path):
         logger.error(e)
 
 
-def find_files(dir) -> list[Path]:
-    files = list(dir.expanduser().rglob("*.fasta"))
+def find_files(dir: Path, expr: str) -> list[Path]:
+    files = list(dir.expanduser().rglob(expr))
     if not files:
         logger.error("No .fasta files found in this folder")
         raise RuntimeError("No files of desired .fasta type found.")

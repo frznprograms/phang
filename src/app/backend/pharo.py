@@ -31,7 +31,7 @@ class PharokkaRunner:
         return cmd
 
     def run(self):
-        fasta_files = find_files(self.config.input_dir.expanduser())
+        fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
         if not fasta_files:
             logger.warning("No fasta files found in input directory!")
             return
