@@ -11,7 +11,7 @@ Phang is an end-to-end bioinformatics pipeline designed to give researchers and 
 ## Authors
 
 1. Shane Bharathan, NUS Data Science
-2. Sean Pang, NTU, PhD candidate, Interdisciplinary graduate program, Institute for Digital Molecular Analytics and Science
+2. Sean Pang, NTU Interdisciplinary graduate program, Institute for Digital Molecular Analytics and Science
 
 Supervised by: Assoc Prof. Eric Yap Peng Huat, NTU Lee Kong Chian School of Medicine, Institute for Digital Molecular Analytics and Science
 
