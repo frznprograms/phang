@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/icon.png" alt="Icon">
+</div>
+
 # Phang: Comprehensive Report Card for Phage Genomes
 
 ## Background
