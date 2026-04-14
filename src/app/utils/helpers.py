@@ -32,8 +32,8 @@ def detect_device() -> str:
 def find_files(dir: Path, expr: str) -> list[Path]:
     files = list(dir.expanduser().rglob(expr))
     if not files:
-        logger.error("No .fasta files found in this folder")
-        raise RuntimeError("No files of desired .fasta type found.")
+        logger.error("No files found in this folder")
+        raise RuntimeError("No files of desired type found.")
     return [p.resolve() for p in files]
 
 
@@ -74,3 +74,8 @@ def parse_fasta_file(path: Path) -> MultiFasta:
             )
 
     return MultiFasta(all_sequences=res)
+
+
+if __name__ == "__main__":
+    fasta_files = find_files(dir=Path("~/Downloads/test_fasta/"), expr="*.fasta")
+    print(len(fasta_files))

@@ -45,3 +45,13 @@ class PhyntenyConfig(BaseModel):
     models: str = "db/phynteny"
     threads: int = 4
     force: bool = True
+
+class PhaStyleConfig(BaseModel):
+    conda_env: str = "phastyle_env"
+    input_dir: Path
+    output_dir: Path = Path("output/phastyle/")
+    repo_dir: Path = Path("tools/phastyle/")
+    model: str = "neuralbioinfo/PhaStyle-mini"
+    batch_size: int = 196
+    num_cores: int = 4
+    threads: int = 4
