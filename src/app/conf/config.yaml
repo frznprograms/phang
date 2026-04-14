@@ -1,15 +1,6 @@
-pipeline:
-  concurrent: true
-  componenets:
-    pharokka:
-      input: "data/pharokka_inputs/"
-      output: "output/pharokka/"
-      database: "" # TODO: check on this
-      threads: 4
-      force: false
-      timeout: 1800
-    conform_multi_fasta:
-      root_dir: "data/"
-      output_dir: "output/"
-      wrap_width: 80
-      organism_field: "Acinetobacter_phage_"
+defaults:
+  - pharokka: pharokka_default
+  - conform: conform_default
+  - phold: phold_default
+
+concurrent: true

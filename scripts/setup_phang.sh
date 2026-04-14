@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "==> Creating phang_env (Python 3.12)..."
+conda env remove -n phang_env -y 2>/dev/null || true
+conda create -n phang_env python=3.12 -y
+
+echo "==> Installing Python dependencies..."
+conda run -n phang_env pip install \
+    polars \
+    loguru \
+    pydantic \
+    hydra-core \
+    omegaconf
+
+echo "phang setup complete."

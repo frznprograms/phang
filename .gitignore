@@ -213,7 +213,7 @@ AGENTS.md
 # MacOS rubbish
 *.DS_Store
 
-# Pharokka DB
+# All DBs
 db/
 
 # Output files

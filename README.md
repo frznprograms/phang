@@ -28,8 +28,8 @@ We also require an installation of `conda`. We are aware that faster package man
 
 The exact set up can be found in `scripts/init.sh`. You may run this shell script as an alternative to running the commands yourself.
 
->> [!NOTE]
-> Some programs like `pharo.py` which depend on Pharokka require installations in specific locations. We recommend using the defaults, but just take note that if you change the location of your downloads some code may break.
+> [!NOTE]
+> We recommend using the default configurations as they are sensible and tested,but just take note that if you change the location of your downloads some code may break.
 
 ## Running the Pipeline
 

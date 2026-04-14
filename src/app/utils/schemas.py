@@ -21,8 +21,27 @@ class ConformConfig(BaseModel):
 
 
 class PharokkaConfig(BaseModel):
+    conda_env: str = "pharokka_env"
     input_dir: Path
     output_dir: Path = Path("output/pharokka/")
-    database: str = "db/"
+    database: str = "db/pharokka"
+    threads: int = 4
+    force: bool = True
+
+
+class PholdConfig(BaseModel):
+    conda_env: str = "phold_env"
+    input_dir: Path
+    output_dir: Path = Path("output/phold/")
+    database: str = "db/phold"
+    threads: int = 4
+    force: bool = True
+
+
+class PhyntenyConfig(BaseModel):
+    conda_env: str = "phynteny_env"
+    input_dir: Path
+    output_dir: Path = Path("output/phynteny/")
+    models: str = "db/phynteny"
     threads: int = 4
     force: bool = True

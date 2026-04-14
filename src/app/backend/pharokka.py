@@ -1,4 +1,4 @@
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 from loguru import logger
@@ -11,7 +11,7 @@ class PharokkaRunner:
     def __init__(self, config: PharokkaConfig) -> None:
         self.config = config
 
-    def _build_command(self, fasta: Path, threads: int):
+    def _build_command(self, fasta: Path, threads: int) -> list[str]:
         output_dir = self.config.output_dir / fasta.stem
         output_dir.mkdir(parents=True, exist_ok=True)
         cmd = [
@@ -31,8 +31,9 @@ class PharokkaRunner:
         return cmd
 
     def run(self):
-        fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
-        if not fasta_files:
+        try:
+            fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
+        except RuntimeError:
             logger.warning("No fasta files found in input directory!")
             return
 
@@ -45,19 +46,23 @@ class PharokkaRunner:
         )
 
         with ProcessPoolExecutor(max_workers=max_workers) as ex:
-            futures = {}
-            for fasta in fasta_files:
-                cmd = self._build_command(fasta=fasta, threads=threads_per_job)
-                futures[ex.submit(run_single, cmd, fasta)] = fasta
-
-            for future in futures:
-                future.result()
+            futures = {
+                ex.submit(run_single, self._build_command(fasta=fasta, threads=threads_per_job), fasta, self.config.conda_env): fasta
+                for fasta in fasta_files
+            }
+            for future in as_completed(futures):
+                fasta = futures[future]
+                try:
+                    future.result()
+                    logger.success(f"Completed: {fasta.stem}")
+                except Exception as e:
+                    logger.error(f"Unhandled error for {fasta.stem}: {e}")
 
 
 if __name__ == "__main__":
     pharokka_config = PharokkaConfig(
         input_dir=Path("~/Downloads/test_fasta/"),
-        database="db/",
+        database="db/pharokka",
         threads=8,
         force=True,
     )

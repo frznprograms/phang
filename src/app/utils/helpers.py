@@ -1,3 +1,5 @@
+import platform
+import sys
 from pathlib import Path
 import subprocess
 
@@ -6,13 +8,25 @@ from loguru import logger
 from src.app.utils.schemas import MultiFasta, SingleFasta
 
 
-def run_single(cmd: list[str], fasta: Path):
+def run_single(cmd: list[str], file: Path, conda_env: str, timeout: int = 3600):
+    # Reconfigure loguru in child processes so log messages reach the terminal.
+    logger.remove()
+    logger.add(sys.stderr, colorize=True)
+
+    cmd = ["conda", "run", "--no-capture-output", "-n", conda_env] + cmd
     try:
-        subprocess.run(cmd, check=True, capture_output=True, text=True)
-        logger.success(f"Completed pharokka for: {fasta.stem}")
+        subprocess.run(cmd, capture_output=False, check=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        logger.error(f"Timed out after {timeout}s for {file.stem}. Skipping...")
     except subprocess.CalledProcessError as e:
-        logger.warning(f"Pharokka failed for {fasta.stem}. Skipping...")
+        logger.warning(f"Failed for {file.stem}. Skipping...")
         logger.error(e)
+
+
+def detect_device() -> str:
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
+        return "mps"
+    return "cpu"
 
 
 def find_files(dir: Path, expr: str) -> list[Path]:
