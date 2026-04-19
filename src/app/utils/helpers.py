@@ -23,6 +23,7 @@ def run_single(cmd: list[str], file: Path, conda_env: str, timeout: int = 3600):
         logger.error(e)
 
 
+# WARNING: need to account for CUDA
 def detect_device() -> str:
     if platform.system() == "Darwin" and platform.machine() == "arm64":
         return "mps"

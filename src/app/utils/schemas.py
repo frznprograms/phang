@@ -82,3 +82,21 @@ class DefenseDetectConfig(BaseModel):
     database: str = "db/defensedetect"
     threads: int = 8
     force: bool = True
+
+class RBPDetectConfig(BaseModel):
+    conda_env: str = "rbpdetect_env"
+    input_dir: Path = Path("output/pharokka/")
+    output_dir: Path = Path("output/rbpdetect/")
+    repo_dir: Path = Path("tools/rbpdetect")
+    model: str = "db/rbpdetect"
+    threads: int = 8
+    force: bool = False
+
+
+class DeposcopeConfig(BaseModel):
+    conda_env: str = "deposcope_env"
+    input_dir: Path
+    output_dir: Path = Path("output/deposcope/")
+    repo_dir: Path = Path("tools/deposcope")
+    model_dir: Path = Path("db/deposcope")
+    force: bool = False
