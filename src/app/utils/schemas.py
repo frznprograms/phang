@@ -25,7 +25,7 @@ class PharokkaConfig(BaseModel):
     input_dir: Path
     output_dir: Path = Path("output/pharokka/")
     database: str = "db/pharokka"
-    threads: int = 4
+    threads: int = 8
     force: bool = True
 
 
@@ -34,7 +34,7 @@ class PholdConfig(BaseModel):
     input_dir: Path
     output_dir: Path = Path("output/phold/")
     database: str = "db/phold"
-    threads: int = 4
+    threads: int = 8
     force: bool = True
 
 
@@ -43,8 +43,9 @@ class PhyntenyConfig(BaseModel):
     input_dir: Path
     output_dir: Path = Path("output/phynteny/")
     models: str = "db/phynteny"
-    threads: int = 4
+    threads: int = 8
     force: bool = True
+
 
 class PhaStyleConfig(BaseModel):
     conda_env: str = "phastyle_env"
@@ -53,5 +54,31 @@ class PhaStyleConfig(BaseModel):
     repo_dir: Path = Path("tools/phastyle/")
     model: str = "neuralbioinfo/PhaStyle-mini"
     batch_size: int = 196
-    num_cores: int = 4
-    threads: int = 4
+    num_cores: int = 8
+    threads: int = 8
+
+
+class CherryConfig(BaseModel):
+    conda_env: str = "phabox_env"
+    input_dir: Path
+    output_dir: Path = Path("output/phabox/")
+    database: str = "db/phabox/phabox_db_v2_1"
+    threads: int = 8
+    min_length: int = 0
+
+
+class VcontactConfig(BaseModel):
+    conda_env: str = "vcontact_env"
+    input_dir: Path
+    output_dir: Path = Path("output/vcontact/")
+    database: str = "db/vcontact"
+    threads: int = 8
+
+
+class DefenseDetectConfig(BaseModel):
+    conda_env: str = "defensedetect_env"
+    input_dir: Path
+    output_dir: Path = Path("output/defensedetect/")
+    database: str = "db/defensedetect"
+    threads: int = 8
+    force: bool = True
