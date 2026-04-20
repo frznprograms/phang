@@ -100,3 +100,27 @@ class DeposcopeConfig(BaseModel):
     repo_dir: Path = Path("tools/deposcope")
     model_dir: Path = Path("db/deposcope")
     force: bool = False
+
+
+class GenomeVizConfig(BaseModel):
+    conda_env: str = "genomeviz_env"
+    output_dir: Path = Path("output/viz/")
+    dpi: int = 180
+    force: bool = False
+    bg_color: str = "#020617"
+    gc_skew_positive_color: str = "#22c55e"
+    gc_skew_negative_color: str = "#a855f7"
+    gc_content_above_color: str = "#334155"
+    gc_content_below_color: str = "#1e293b"
+    phrog_colors: dict[str, str] = {
+        "unknown function": "#9CA3AF",
+        "other": "#22D3EE",
+        "transcription regulation": "#FACC15",
+        "dna, rna and nucleotide metabolism": "#E879F9",
+        "lysis": "#2563EB",
+        "moron, auxiliary metabolic gene and host takeover": "#7C3AED",
+        "integration and excision": "#F0ABFC",
+        "head and packaging": "#EC4899",
+        "connector": "#57534E",
+        "tail": "#4ADE80",
+    }
