@@ -27,6 +27,7 @@ class PhaStyleRunner(Runnable):
 
 
     def run(self) -> None:
+        logger.info("Running PhaStyle...")
         try:
             fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
         except RuntimeError:
@@ -53,6 +54,8 @@ class PhaStyleRunner(Runnable):
                     logger.success(f"Completed: {fasta.stem}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {fasta.stem}: {e}")
+
+        logger.success("PhaStyle complete.")
 
 
 if __name__ == "__main__":

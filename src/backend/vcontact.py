@@ -28,6 +28,7 @@ class VcontactRunner(Runnable):
         return cmd
 
     def run(self) -> None:
+        logger.info("Running VContact3...")
         try:
             fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
         except RuntimeError:
@@ -54,6 +55,8 @@ class VcontactRunner(Runnable):
                     logger.success(f"Completed: {fasta.stem}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {fasta.stem}: {e}")
+
+        logger.success("VContact3 complete.")
 
 
 if __name__ == "__main__":

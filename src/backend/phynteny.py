@@ -28,6 +28,7 @@ class PhyntenyRunner(Runnable):
         return (outdir / "phynteny.gbk").exists()
 
     def run(self) -> None:
+        logger.info("Running Phynteny...")
         try:
             gbk_files = find_files(self.config.input_dir.expanduser(), expr="*.gbk")
         except RuntimeError:
@@ -57,6 +58,8 @@ class PhyntenyRunner(Runnable):
                     logger.success(f"Completed: {gbk.stem}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {gbk.stem}: {e}")
+
+        logger.success("Phynteny complete.")
 
 
 if __name__ == "__main__":

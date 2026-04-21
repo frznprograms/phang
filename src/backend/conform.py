@@ -16,6 +16,7 @@ class ConformMultiFasta(Runnable):
         return "\n".join(seq[i : i + width] for i in range(0, len(seq), width))
 
     def run(self) -> pl.LazyFrame:
+        logger.info("Running Conform...")
         output_dir = Path(self.config.output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -60,6 +61,7 @@ class ConformMultiFasta(Runnable):
         df = pl.DataFrame(rows)
         df.write_csv(ref_path, separator="\t")
 
+        logger.success("Conform complete.")
         return df.lazy()
 
 

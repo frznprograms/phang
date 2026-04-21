@@ -13,4 +13,6 @@ conda run -n phang_env pip install \
     hydra-core \
     omegaconf
 
+conda activate phang_env
+
 echo "phang setup complete."

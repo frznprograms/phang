@@ -29,6 +29,7 @@ class BankIT(Runnable):
         reference_table_path: Path = Path("output/multi_fasta/reference.tsv"),
         output_path: Path = Path("output/ncbi/bankit_features.tbl"),
     ) -> None:
+        logger.info("Running BankIT...")
         FEATURE_PATTERN = re.compile(r"^>Feature\s+(.+)")
         mapping = self._get_file_to_seqid_mappings(
             reference_table_path=reference_table_path
@@ -63,6 +64,7 @@ class BankIT(Runnable):
                 out.write(f">Feature {seq_id}{content[first_newline:]}")
 
         logger.success(f"Wrote BankIT submission to {output_path}")
+        logger.success("BankIT complete.")
 
 
 if __name__ == "__main__":

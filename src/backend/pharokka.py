@@ -32,6 +32,7 @@ class PharokkaRunner(Runnable):
         return cmd
 
     def run(self) -> None:
+        logger.info("Running Pharokka...")
         try:
             fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
         except RuntimeError:
@@ -58,6 +59,8 @@ class PharokkaRunner(Runnable):
                     logger.success(f"Completed: {fasta.stem}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {fasta.stem}: {e}")
+
+        logger.success("Pharokka complete.")
 
 
 if __name__ == "__main__":

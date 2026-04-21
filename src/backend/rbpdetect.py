@@ -50,6 +50,7 @@ class RBPDetectRunner(Runnable):
         run_single(cmd, faa, self.config.conda_env)
 
     def run(self) -> None:
+        logger.info("Running RBPDetect...")
         try:
             faa_files = find_files(self.config.input_dir.expanduser(), expr="*.faa")
         except RuntimeError:
@@ -71,6 +72,8 @@ class RBPDetectRunner(Runnable):
                     logger.success(f"Completed: {faa.parent.name}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {faa.parent.name}: {e}")
+
+        logger.success("RBPDetect complete.")
 
 
 if __name__ == "__main__":

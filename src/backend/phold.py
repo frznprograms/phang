@@ -31,6 +31,7 @@ class PholdRunner(Runnable):
         return (outdir / "phold.gbk").exists()
 
     def run(self) -> None:
+        logger.info("Running Phold...")
         use_mps = detect_device() == "mps"
         if use_mps:
             logger.warning("Apple Silicon detected: running phold with MPS (omitting --cpu).")
@@ -71,6 +72,8 @@ class PholdRunner(Runnable):
                         logger.success(f"Completed: {gbk.stem}")
                     except Exception as e:
                         logger.error(f"Unhandled error for {gbk.stem}: {e}")
+
+        logger.success("Phold complete.")
 
 if __name__ == "__main__":
     config = PholdConfig(

@@ -255,6 +255,7 @@ class GenomeVizRunner(Runnable):
             )
 
     def run(self) -> dict[str, matplotlib.figure.Figure]:
+        logger.info("Running GenomeViz...")
         stems = self._collect_stems()
         if not stems:
             logger.warning("No genome directories found in output paths.")
@@ -284,6 +285,7 @@ class GenomeVizRunner(Runnable):
             except Exception as e:
                 logger.error(f"Failed for {stem}: {e}")
 
+        logger.success("GenomeViz complete.")
         return figures
 
 

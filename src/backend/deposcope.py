@@ -44,6 +44,7 @@ class DeposcopeRunner(Runnable):
         return (outdir / "deposcope_results.csv").exists()
 
     def run(self) -> None:
+        logger.info("Running DepoScope...")
         fasta_files = find_files(self.config.input_dir.expanduser(), expr="*.fasta")
         logger.info(f"Running DepoScope on {len(fasta_files)} genome(s) sequentially.")
 
@@ -59,6 +60,8 @@ class DeposcopeRunner(Runnable):
             cmd = self._build_command(fasta=fasta, output_csv=out_csv)
             run_single(cmd, fasta, self.config.conda_env)
             logger.success(f"Completed: {fasta.stem}")
+
+        logger.success("DepoScope complete.")
 
 
 if __name__ == "__main__":

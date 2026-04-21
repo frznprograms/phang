@@ -87,12 +87,13 @@ class DefenseDetectRunner(Runnable):
             return
  
     def run(self) -> None:
+        logger.info("Running DefenseFinder...")
         try:
             faa_files = find_files(self.config.input_dir.expanduser(), expr="*.faa")
         except RuntimeError:
             logger.warning("No .faa files found in input directory!")
             return
- 
+
         max_workers = min(len(faa_files), self.config.threads)
         threads_per_job = max(1, self.config.threads // max_workers)
         logger.info(
@@ -113,6 +114,8 @@ class DefenseDetectRunner(Runnable):
                     logger.success(f"Completed: {faa.parent.name}")
                 except Exception as e:
                     logger.error(f"Unhandled error for {faa.parent.name}: {e}")
+
+        logger.success("DefenseFinder complete.")
 
 
 if __name__ == "__main__":

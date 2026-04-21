@@ -1,19 +1,60 @@
+import importlib
+import json
+import subprocess
+from graphlib import TopologicalSorter
 from pathlib import Path
 from typing import Any
 
-from src.utils.abc import Runnable
+from hydra import compose, initialize_config_dir
+from hydra.core.global_hydra import GlobalHydra
 from loguru import logger
 from omegaconf import DictConfig, OmegaConf
-from src.pipeline.registry import (
-    REGISTRY,
-    _import_class,
-    _list_conda_envs,
-    ensure_ready,
-    resolve_order,
-)
+
+from src.pipeline.registry import REGISTRY, ComponentMeta
+from src.utils.abc import Runnable
 
 
 class Pipeline(Runnable):
+    @classmethod
+    def build(
+        cls,
+        config_dir: str | Path = "src/conf",
+        components: list[str] | None = None,
+        overrides: list[str] | None = None,
+    ) -> "Pipeline":
+        abs_dir = str(Path(config_dir).resolve())
+        cfg = cls._load_config(abs_dir, overrides or [])
+        return cls(cfg=cfg, components=components)
+
+    @staticmethod
+    def _load_config(config_dir: str, overrides: list[str]) -> DictConfig:
+        # clear cached Hydra configs to prevent conflict
+        GlobalHydra.instance().clear()
+        with initialize_config_dir(config_dir=config_dir, version_base=None):
+            return compose(config_name="config", overrides=overrides)
+
+    def _resolve_order(self, selected: list[str]) -> list[str]:
+        for name in selected:
+            if name not in REGISTRY:
+                raise ValueError(f"Unknown component: '{name}'")
+
+        needed: set[str] = set()
+
+        def _collect(name: str) -> None:
+            if name in needed:
+                return
+            needed.add(name)
+            for dep in REGISTRY[name].requires:
+                _collect(dep)
+
+        for s in selected:
+            _collect(s)
+
+        graph = {name: set(REGISTRY[name].requires) for name in needed}
+        order = list(TopologicalSorter(graph).static_order())
+        order.sort(key=lambda n: (order.index(n), REGISTRY[n].priority))
+        return order
+
     def __init__(
         self,
         cfg: DictConfig,
@@ -22,24 +63,75 @@ class Pipeline(Runnable):
         self.cfg = cfg
         all_names = list(REGISTRY.keys())
         selected = components or cfg.get("components", all_names)
-        self.execution_order = resolve_order(selected)
+        self.execution_order = self._resolve_order(selected)
 
-    @classmethod
-    def from_config(
-        cls,
-        config_path: str | Path = "config.yaml",
-        components: list[str] | None = None,
-        overrides: dict[str, Any] | None = None,
-    ) -> "Pipeline":
-        cfg = OmegaConf.load(config_path)
-        if overrides:
-            cfg = OmegaConf.merge(cfg, OmegaConf.create(overrides))
-        return cls(cfg=cfg, components=components)
+    def _env_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> bool:
+        if not meta.conda_env:
+            return True
+        return meta.conda_env in existing_envs
+
+    def _db_ready(self, meta: ComponentMeta) -> bool:
+        if not meta.db_dir:
+            return True
+        db_path = Path(meta.db_dir)
+        return db_path.exists() and any(db_path.iterdir())
+
+    def _ensure_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> None:
+        env_ok = self._env_ready(meta, existing_envs)
+        db_ok = self._db_ready(meta)
+
+        if env_ok and db_ok:
+            return
+
+        if not meta.setup_script:
+            missing = []
+            if not env_ok:
+                missing.append(f"conda env '{meta.conda_env}'")
+            if not db_ok:
+                missing.append(f"database '{meta.db_dir}'")
+            raise RuntimeError(
+                f"Component '{meta.name}' requires {', '.join(missing)} "
+                f"but has no setup script configured."
+            )
+
+        logger.info(f"Setting up {meta.name} (env={env_ok}, db={db_ok})...")
+        script = Path(meta.setup_script)
+        if not script.exists():
+            raise FileNotFoundError(f"Setup script not found: {script}")
+
+        subprocess.run(["bash", str(script)], check=True)
+        logger.success(f"Setup complete for {meta.name}.")
+
+    def _list_conda_envs(self) -> set[str]:
+        try:
+            result = subprocess.run(
+                ["conda", "env", "list", "--json"],
+                capture_output=True, text=True, check=True,
+            )
+            data = json.loads(result.stdout)
+            return {Path(p).name for p in data.get("envs", [])}
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            logger.warning("Could not query conda environments.")
+            return set()
+
+    def setup(self) -> None:
+        existing_envs = self._list_conda_envs()
+        logger.info(f"Found {len(existing_envs)} existing conda environments.")
+
+        for name in self.execution_order:
+            meta = REGISTRY[name]
+            self._ensure_ready(meta, existing_envs)
+
+    @staticmethod
+    def _import_class(dotted: str) -> type:
+        module_path, cls_name = dotted.rsplit(".", 1)
+        mod = importlib.import_module(module_path)
+        return getattr(mod, cls_name)
 
     def _build_runner(self, name: str) -> Any:
         meta = REGISTRY[name]
-        config_cls = _import_class(meta.config_cls_path)
-        runner_cls = _import_class(meta.runner_cls_path)
+        config_cls = self._import_class(meta.config_cls_path)
+        runner_cls = self._import_class(meta.runner_cls_path)
 
         component_cfg = OmegaConf.to_container(
             self.cfg.get(name, OmegaConf.create({})),
@@ -48,15 +140,8 @@ class Pipeline(Runnable):
         config = config_cls(**component_cfg)
         return runner_cls(config=config) if name != "bankit" else runner_cls()
 
-    def setup(self) -> None:
-        existing_envs = _list_conda_envs()
-        logger.info(f"Found {len(existing_envs)} existing conda environments.")
-
-        for name in self.execution_order:
-            meta = REGISTRY[name]
-            ensure_ready(meta, existing_envs)
-
     def run(self) -> None:
+        logger.info("Running pipeline...")
         logger.info(
             f"Pipeline execution order: {' → '.join(self.execution_order)}"
         )
@@ -68,12 +153,12 @@ class Pipeline(Runnable):
             try:
                 runner = self._build_runner(name)
                 runner.run()
-                logger.success(f"Finished: {name}")
             except Exception as e:
                 logger.error(f"Failed: {name} — {e}")
                 raise
 
 
 if __name__ == "__main__":
-    p = Pipeline.from_config("config.yaml")
+    _conf_dir = Path(__file__).parent.parent / "conf"
+    p = Pipeline.build(config_dir=_conf_dir)
     p.run()

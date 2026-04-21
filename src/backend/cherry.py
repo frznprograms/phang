@@ -50,6 +50,7 @@ class CherryRunner(Runnable):
 
 
     def run(self) -> None:
+        logger.info("Running CHERRY...")
         fasta = self.config.input_dir.expanduser()
         if not fasta.is_file():
             logger.error(f"Expected a single multi-FASTA file, got: {fasta}")
@@ -71,6 +72,7 @@ class CherryRunner(Runnable):
         self.normalize_cherry_output(outdir=output_dir)
 
         logger.success(f"Completed: {fasta.stem}")
+        logger.success("CHERRY complete.")
 
 
 
