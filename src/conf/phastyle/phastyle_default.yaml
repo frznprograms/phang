@@ -1,0 +1,8 @@
+conda_env: "phastyle_env"
+input_dir: "data/"
+output_dir: "output/phastyle/"
+repo_dir: "tools/phastyle/"
+model: "neuralbioinfo/PhaStyle-mini"
+batch_size: 196
+num_cores: 8
+threads: 8

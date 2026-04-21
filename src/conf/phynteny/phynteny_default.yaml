@@ -1,0 +1,6 @@
+conda_env: "phynteny_env"
+input_dir: "output/phold/"
+output_dir: "output/phynteny/"
+models: "db/phynteny"
+threads: 8
+force: true

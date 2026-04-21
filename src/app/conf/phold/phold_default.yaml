@@ -1,6 +1,0 @@
-conda_env: "phold_env"
-database: "db/phold"
-input_dir: "output/pharokka/"
-output_dir: "output/phold/"
-threads: 4
-force: true

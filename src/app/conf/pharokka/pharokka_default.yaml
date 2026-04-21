@@ -1,6 +1,0 @@
-conda_env: "pharokka_env"
-input_dir: "data/pharokka_inputs/"
-output_dir: "output/pharokka/"
-database: "db/pharokka"
-threads: 4
-force: false

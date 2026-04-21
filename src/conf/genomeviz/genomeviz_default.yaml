@@ -1,0 +1,20 @@
+conda_env: "genomeviz_env"
+output_dir: "output/viz/"
+dpi: 180
+force: false
+bg_color: "#020617"
+gc_skew_positive_color: "#22c55e"
+gc_skew_negative_color: "#a855f7"
+gc_content_above_color: "#334155"
+gc_content_below_color: "#1e293b"
+phrog_colors:
+  unknown function: "#9CA3AF"
+  other: "#22D3EE"
+  transcription regulation: "#FACC15"
+  dna, rna and nucleotide metabolism: "#E879F9"
+  lysis: "#2563EB"
+  moron, auxiliary metabolic gene and host takeover: "#7C3AED"
+  integration and excision: "#F0ABFC"
+  head and packaging: "#EC4899"
+  connector: "#57534E"
+  tail: "#4ADE80"

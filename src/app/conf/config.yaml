@@ -1,6 +1,0 @@
-defaults:
-  - pharokka: pharokka_default
-  - conform: conform_default
-  - phold: phold_default
-
-concurrent: true

@@ -1,0 +1,6 @@
+conda_env: "deposcope_env"
+input_dir: "data/"
+output_dir: "output/deposcope/"
+repo_dir: "tools/deposcope"
+model_dir: "db/deposcope"
+force: false

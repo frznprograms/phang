@@ -1,0 +1,14 @@
+defaults:
+  - _self_
+  - conform: conform_default
+  - pharokka: pharokka_default
+  - phold: phold_default
+  - phynteny: phynteny_default
+  - cherry: cherry_default
+  - vcontact: vcontact_default
+  - phastyle: phastyle_default
+  - deposcope: deposcope_default
+  - defensefinder: defensefinder_default
+  - rbpdetect: rbpdetect_default
+  - genomeviz: genomeviz_default
+  - bankit: bankit_default

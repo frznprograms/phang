@@ -1,0 +1,6 @@
+conda_env: "phabox_env"
+input_dir: "output/multi_fasta/output.fasta"
+output_dir: "output/phabox/"
+database: "db/phabox/phabox_db_v2_1"
+threads: 8
+min_length: 0

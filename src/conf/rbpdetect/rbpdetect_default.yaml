@@ -1,0 +1,7 @@
+conda_env: "rbpdetect_env"
+input_dir: "output/pharokka/"
+output_dir: "output/rbpdetect/"
+repo_dir: "tools/rbpdetect"
+model: "db/rbpdetect"
+threads: 8
+force: false
