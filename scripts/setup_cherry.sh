@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/conda_init.sh"
+
 echo "==> Creating project directories..."
 mkdir -p db/phabox output/
 

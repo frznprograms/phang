@@ -10,6 +10,7 @@ This short roadmap describes the future plans for Phang. As the project is still
 | v0.2.0  | Documentation and docstrings complete |
 | v0.3.0  | Testing scripts implemented |
 | v0.4.0  | CI/CD set up |
+| v0.5.0  | Genome visualisation upgraded to interactive and detailed |
 | *v1.0.0*  | Phang available as a pip-installable package |
 
 There may be additional versions in between as bug fixes are implemented.

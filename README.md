@@ -1,13 +1,25 @@
-<div align="center">
-  <img src="assets/icon.png" alt="Icon" height="543" width="1419">
-</div>
+<p align="center">
+<pre>
+          $$\                                     
+          $$ |                                    
+ $$$$$$\  $$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$\  
+$$  __$$\ $$  __$$\  \____$$\ $$  __$$\ $$  __$$\ 
+$$ /  $$ |$$ |  $$ | $$$$$$$ |$$ |  $$ |$$ /  $$ |
+$$ |  $$ |$$ |  $$ |$$  __$$ |$$ |  $$ |$$ |  $$ |
+$$$$$$$  |$$ |  $$ |\$$$$$$$ |$$ |  $$ |\$$$$$$$ |
+$$  ____/ \__|  \__| \_______|\__|  \__| \____$$ |
+$$ |                                    $$\   $$ |
+$$ |                                    \$$$$$$  |
+\__|                                     \______/ 
+</pre>
 
-# A Comprehensive Report Card for Phage Genomes
+### A Comprehensive Report Card for Phage Genomes
+</p>
 
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![CUDA](https://img.shields.io/badge/CUDA-supported-76B900?style=flat-square&logo=nvidia&logoColor=white)
 ![Apple MPS](https://img.shields.io/badge/Apple%20MPS-supported-black?style=flat-square&logo=apple&logoColor=white)
 ![Conda](https://img.shields.io/badge/requires-conda-44A833?style=flat-square&logo=anaconda&logoColor=white)
@@ -24,7 +36,7 @@ Phang is an end-to-end bioinformatics pipeline designed to give researchers and 
 
 In this repo, we offer an easy-to-use API in Python to support users who prefer to interact with the sequences on a more granular level, and to have better control over which exact components of the pipeline to run, if you do not wish to run the whole thing. Please see the section on [running the pipeline](#running-the-pipeline).
 
-> [!IMPORTANT]
+> [!NOTE]
 > If you have any feedback on how we can improve this pipeline, or wish to suggest new features/tools to add, please let us know, and we'll see what we can do!
 
 ## Why Phang?
@@ -32,12 +44,12 @@ In this repo, we offer an easy-to-use API in Python to support users who prefer 
 Phage genomics involves a crowded ecosystem of specialised tools, each with its own Python version requirements, dependency chains, and installation quirks. Phang exists to handle all of that for you.
 
 - **Dependency isolation**: Each tool runs in its own dedicated `conda` environment, so there are no version conflicts to manage. Adding or updating a tool does not risk breaking anything else in the pipeline.
-- **Simple to configure**: All settings live in human-readable YAML files managed with Hydra. You can override a single parameter, swap an entire config file, or restrict the run to a subset of tools entirely from Python or the command line, with no code changes required.
+- **Simple to configure**: All settings live in human-readable YAML files managed with Hydra. You can override a single parameter, swap an entire config file, or restrict the run to a subset of tools entirely from Python or the command line, with no code changes required. If you do not wish to do any configuring, no problem! Sensible defaults are provided.
 - **Automatic dependency resolution**: Declare which components you want and Phang works out the rest. If you run `phold`, it will automatically include `pharokka` first since `phold` depends on its output. You never need to think about run order.
-- **Guards against redundant work**: Setup scripts only execute when a required conda environment or database is actually missing. Many tools also skip reprocessing files when outputs are already present, so repeated or partial runs are fast.
-- **Parallelised where possible**: Tools that operate on multiple input files distribute work across CPU cores using Python's `ProcessPoolExecutor`, keeping runtimes shorter on larger datasets.
+- **Guards against redundant work**: Setup scripts only execute when a required conda environment or database is actually missing, ensuring repeated runs do not ever re-perform intensive set up actions.
+- **Parallelised where possible**: Tools that operate on multiple input files distribute work across CPU cores using Python's `ProcessPoolExecutor`, keeping runtimes shorter on larger datasets. You can even consider this use more of your hardware if you have it available.
 - **Extensible by design**: The registry-based, object-oriented architecture makes it straightforward to add new tools. Register a component, add a config schema, write a `Runnable` subclass, and the pipeline picks it up automatically.
-- **Transparent logging**: Every step emits structured logs via `loguru`, covering start, progress, warnings, and completion. When something goes wrong, the logs tell you exactly where and why.
+- **Transparent logging**: Every step emits structured logs via `loguru`, covering start, progress, warnings, and completion. When something goes wrong, the logs tell you exactly where and why. If you don't want to see verbose logs, just run the command without using the `--no-capture-output` flag.
 
 ## Authors
 
@@ -66,19 +78,35 @@ For our project, we recommend using `miniconda` to retain only the needed packag
 If you wish to use the entire pipeline, run `scripts/init.sh` in your shell. For some users (e.g. MacOS), you may need to change the permissions on this file first to make it executable:
 
 ```bash
-git clone https://github.com/frznprograms/Phang.git
-cd Phang/
+git clone https://github.com/frznprograms/phang.git
+cd phang/
 chmod +x scripts/init.sh
 ./scripts/init.sh
 ```
 
 Running the above script will run all the utilities you need to run the pipeline, including environments, dependencies, and databases. Some of the databases are large, so **please be patient for the downloads to complete**.
 
+Since the above steps are for a quick start, you don't need to think about setting up the environments. If you do not wish to run the whole pipeline and also do not wish to have all the various databases involved (i.e. you only want the speicifc databases and envs for the subset of tools you'd like to use), do this instead:
+
+```bash
+git clone https://github.com/frznprograms/phang.git
+cd phang/
+chmod +x scripts/setup_phang.sh
+./scripts/setup_phang.sh
+```
+
+> [!WARNING]
+> The setup steps involve heavy downloads of around 25GB, and output files can be large as well. This means you can expect the set up scripts and the pipeline to take some time to finish execution. Depending on the number of components you use in the pipeline and the number of input files you have, the pipeline may take a long time to run. I suggest clicking run and taking a coffee break or a longer lunch. This is, unfortunately, necessary given the heavy computations involved.
+
+The above step is necessary as `phang_env` is the conda env used to dispatch all other tools and is a minimum requirement for the pipeline to run. I recommend you just use the first option to set everything up as you may need other tools beyond just the one you plan on using anyway.
+
 If you want to run only some components of the pipeline, we offer you the option to run the specific scripts required for those components. Feel free to peruse the `scripts/` directory for more. Each component's script is prefixed with the word "setup", e.g. "setup_cherry.sh". However, we recommend you just let the pipeline take care of this for you.
 
 ## Quick Start
 
-If you want to run all the tools and are happy with the default settings, you can do so in the Jupyter notebook provided at `notebooks/quickstart.ipynb`. The core usage is just three lines:
+First, ensure all your data (.fasta files) are placed in the `data/` folder. One should come with the repo when you clone it.
+
+If you want to run all the tools and are happy with the default settings, you can do so in the Jupyter notebook provided at `quickstart.ipynb`. The core usage is just three lines:
 
 ```python
 from src.pipeline import Pipeline
@@ -91,6 +119,8 @@ Alternatively, if you prefer the shell, run:
 
 ```bash
 conda run -n phang_env python3 -m main
+# if you don't want to see verbose output, run:
+# conda run --no-capture-output -n phang_env python3 -m main
 ```
 
 and that's it! You should see the `output` folder populated with the outputs from each step in the pipeline. The output folder should look something like this:
@@ -103,6 +133,22 @@ output/
     <tool_name>
         ...
 ```
+
+You may see a folder called `prokbert_inference_output` created. This is a natural output of running the Cherry (from PhaBox2) component.
+
+> [!IMPORTANT]
+> Do **not** modify or delete the YAML files in configuration that end with "*_default.yaml". These are necessary for the Hydra configurations to run properly.
+
+The `run` method in `Pipeline` only takes one argument called  `skip_setup`, which when set to True will skip the setup steps that verify the necessary conda environments and databases have been installed before running the component. The setup steps are purely defensive programming, so if you are confident all the needed environments and databases have been installed, you can set this parameter to True and call the function:
+
+```python
+from src.pipeline import Pipeline
+
+p = Pipeline.build(config_dir="src/conf")
+p.run(skip_setup=True)
+```
+
+This parameter is set to `False` by default to prevent users from accidentally skipping setup steps the first time the pipeline is run.
 
 ## Running and Configuring the Pipeline
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/conda_init.sh"
+
 echo "==> Creating project directories..."
 mkdir -p db/rbpdetect tools/ output/
 
@@ -17,13 +19,13 @@ conda run -n rbpdetect_env pip install \
     transformers \
     pandas
 
-echo "==> Cloning PhageRBPdetection repo..."
-if [ -d "tools/rbpdetect" ]; then
-    echo "    tools/rbpdetect already exists, pulling latest..."
-    git -C tools/rbpdetect pull
-else
-    git clone https://github.com/dimiboeckaerts/PhageRBPdetection.git tools/rbpdetect
-fi
+# echo "==> Cloning PhageRBPdetection repo..."
+# if [ -d "tools/rbpdetect" ]; then
+#     echo "    tools/rbpdetect already exists, pulling latest..."
+#     git -C tools/rbpdetect pull
+# else
+#     git clone https://github.com/dimiboeckaerts/PhageRBPdetection.git tools/rbpdetect
+# fi
 
 echo "==> Downloading RBPdetect v4 ESM-finetuned model from Zenodo..."
 (

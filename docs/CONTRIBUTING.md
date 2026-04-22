@@ -8,6 +8,24 @@ I am glad you are here and considering contributing. In the spirit of open sourc
 - **Communicate clearly.** It is more challenging to communicate issues over text, so let's communicate clearly to solve issues as fast as possible.
 - **No bots.** Please do not use bots or AI to open issues or PRs.
 
+## Bug Fixes and Issues
+
+If you encounter an issue with using any of the code, feel free to open an issue, and I will respond as soon as I can. When you open an issue, please state:
+
+1. What is the issue you encountered?
+2. What was the code you ran and what was the full error traceback?
+3. What operating system are you on and are you using CUDA GPUs?
+
+## New Feature Requests
+
+In the spirit of open source, I'm happy to take suggestions on what features you'd like to see implemented in this tool, or what other bioinformatics tools you'd like to see integrated here. It doesn't have to be phage-related! For new feature requests, please open an issue too, and state:
+
+1. What is the new feature you'd like to see?
+2. If it's a new tool, a link to the github or documentation where I can take a look.
+3. What does the new feature or new tool do?
+
+The next section details some conventions I hope everyone can follow if you wish to contribute to this repo **directly** via PRs.
+
 ## Code Structure and Quality
 
 A few things to note about the repository structure. If you are contributing, feel free to use AI to help you verify that your code conforms to these rules.

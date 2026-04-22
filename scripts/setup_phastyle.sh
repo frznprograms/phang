@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/conda_init.sh"
+
 echo "==> Creating project directories..."
 mkdir -p db/phastyle output/
 
@@ -12,14 +14,14 @@ echo "==> Installing phastyle from GitHub..."
 conda run -n phastyle_env pip install git+https://github.com/nbrg-ppcu/prokbert.git
 conda run -n phastyle_env pip install "transformers<4.46" datasets
 
-echo "==> Cloning PhaStyle repo..."
-mkdir -p tools
-if [ -d "tools/phastyle" ]; then
-    echo "    tools/phastyle already exists, pulling latest..."
-    git -C tools/phastyle pull
-else
-    git clone https://github.com/nbrg-ppcu/PhaStyle.git tools/phastyle
-fi
+# echo "==> Cloning PhaStyle repo..."
+# mkdir -p tools
+# if [ -d "tools/phastyle" ]; then
+#     echo "    tools/phastyle already exists, pulling latest..."
+#     git -C tools/phastyle pull
+# else
+#     git clone https://github.com/nbrg-ppcu/PhaStyle.git tools/phastyle
+# fi
 
 echo "==> Patching missing 'import argparse' in PhaStyle.py..."
 PHASTYLE_SCRIPT="tools/phastyle/bin/PhaStyle.py"

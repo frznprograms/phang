@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/conda_init.sh"
+
 echo "==> Creating project directories..."
 mkdir -p db/deposcope tools/ output/
 
@@ -28,13 +30,13 @@ if ! which clang > /dev/null 2>&1; then
     echo "    Install with: sudo apt install clang  (Linux) or xcode-select --install (macOS)"
 fi
 
-echo "==> Cloning DepoScope repo..."
-if [ -d "tools/deposcope" ]; then
-    echo "    tools/deposcope already exists, pulling latest..."
-    git -C tools/deposcope pull
-else
-    git clone https://github.com/dimiboeckaerts/DepoScope.git tools/deposcope
-fi
+# echo "==> Cloning DepoScope repo..."
+# if [ -d "tools/deposcope" ]; then
+#     echo "    tools/deposcope already exists, pulling latest..."
+#     git -C tools/deposcope pull
+# else
+#     git clone https://github.com/dimiboeckaerts/DepoScope.git tools/deposcope
+# fi
 
 echo "==> Downloading DepoScope models from Zenodo..."
 (

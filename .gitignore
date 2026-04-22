@@ -219,4 +219,32 @@ data/
 # Output files
 output/
 
-phang_sean/
+# in case of vscode
+.vscode
+
+# Tools - only keep files that define functionality used by the pipeline
+
+# rbpdetect: keep PhageRBPdetect_v4/PhageRBPdetect_v4_inference.py only
+tools/rbpdetect/data/
+tools/rbpdetect/PhageRBPdetect_v2/
+tools/rbpdetect/PhageRBPdetect_v3/
+tools/rbpdetect/PhageRBPdetect_v4/PhageRBPdetect_v4_training.py
+tools/rbpdetect/PhageRBPdetect_v4/PhageRBPdetect_v4_ESMfine_benchmark.ipynb
+tools/rbpdetect/Data_2025.ipynb
+
+# phastyle: keep bin/PhaStyle.py only
+tools/phastyle/assets/
+tools/phastyle/data/
+tools/phastyle/containers/
+tools/phastyle/bin/PhaStyleExample.ipynb
+tools/phastyle/bin/PhaStyle_example.sh
+
+# deposcope: keep deposcope-predict.py, pyproject.toml, uv.lock only
+tools/deposcope/Data/
+tools/deposcope/Data_Collection/
+tools/deposcope/Training/
+tools/deposcope/benchmark/
+tools/deposcope/scripts/
+tools/deposcope/scripts_clean/
+tools/deposcope/esmfold/
+tools/deposcope/Other/

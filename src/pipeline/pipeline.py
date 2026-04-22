@@ -12,6 +12,7 @@ from omegaconf import DictConfig, OmegaConf
 
 from src.pipeline.registry import REGISTRY, ComponentMeta
 from src.utils.abc import Runnable
+from src.utils.helpers import find_files
 
 
 class Pipeline(Runnable):
@@ -73,7 +74,7 @@ class Pipeline(Runnable):
         components: list[str] | None = None,
     ) -> None:
         logger.debug("Pipeline.__init__() called.")
-        self.cfg = cfg
+        self.config = cfg
         all_names = list(REGISTRY.keys())
         selected = components or cfg.get("components", all_names)
         logger.debug(f"Selected components: {selected}")
@@ -149,18 +150,21 @@ class Pipeline(Runnable):
         runner_cls = self._import_class(meta.runner_cls_path)
 
         component_cfg = OmegaConf.to_container(
-            self.cfg.get(name, OmegaConf.create({})),
+            self.config.get(name, OmegaConf.create({})),
             resolve=True,
         )
         config = config_cls(**component_cfg)
         return runner_cls(config=config) if name != "bankit" else runner_cls()
 
-    def run(self) -> None:
+    def run(self, skip_setup: bool = False) -> None:
         logger.info("Running pipeline...")
         logger.info(
             f"Pipeline execution order: {' → '.join(self.execution_order)}"
         )
-        self.setup()
+        if skip_setup:
+            logger.warning("Skipping setup steps")
+        else:
+            self.setup()
 
         for name in self.execution_order:
             logger.info(f"{'─' * 40}")
