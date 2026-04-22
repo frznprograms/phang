@@ -90,10 +90,8 @@ class Pipeline(Runnable):
             return True
         db_path = Path(meta.db_dir)
         return db_path.exists() and any(db_path.iterdir())
-    
-    # TODO: check if output exists as well to avoid running again
 
-    def _ensure_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> None:
+    def _ensure_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> None:        
         env_ok = self._env_ready(meta, existing_envs)
         db_ok = self._db_ready(meta)
 

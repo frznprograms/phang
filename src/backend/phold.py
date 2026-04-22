@@ -23,8 +23,13 @@ class PholdRunner(Runnable):
         ]
         if self.config.force:
             cmd.append("-f")
-        if detect_device() != "mps":
+        
+        device = detect_device()
+        if device == "cuda":
+            cmd.append("--foldseek_gpu")
+        elif device != "mps":
             cmd.append("--cpu")
+
         return cmd
 
     def _outputs_present(self, outdir: Path) -> bool:

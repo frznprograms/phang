@@ -1,5 +1,5 @@
 conda_env: "genomeviz_env"
-output_dir: "output/viz/"
+output_dir: "output/genomeviz/"
 dpi: 180
 force: false
 bg_color: "#020617"

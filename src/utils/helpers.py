@@ -26,10 +26,18 @@ def run_single(cmd: list[str], file: Path, conda_env: str, timeout: int = 3600) 
         logger.error(e)
 
 
-# WARNING: need to account for CUDA
 def detect_device() -> str:
     if platform.system() == "Darwin" and platform.machine() == "arm64":
         return "mps"
+    try:
+        result = subprocess.run(
+            ["nvidia-smi"], capture_output=True, timeout=5,
+        )
+        if result.returncode == 0:
+            return "cuda"
+    except Exception:
+        return "cpu"
+    
     return "cpu"
 
 

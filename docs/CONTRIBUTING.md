@@ -36,7 +36,7 @@ def some_function(arg1: SomeType) -> ReturnType:
 
 - Private functions must start with an underscore, e.g. `def _some_private_func()`.
 - Module-level docstrings (for the entire `.py` script) are optional.
-- Format your imports using a good formatter such as `ruff` or `pyright`. Messy imports will not be accepted.
+- Format your imports using a good formatter such as `ruff` or `pyright`. Messy imports will not be accepted. You may choose to import at a nested level (i.e. not at the module level) if there is a compelling reason (e.g. performance) to scope an import.
 - Helper functions that may be used anywhere in the repository belong in `src/utils/helpers.py`. Helper functions that are specific to a class should be defined as methods on that class.
 
 ## Getting Around the Repository
