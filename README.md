@@ -1,8 +1,18 @@
 <div align="center">
-  <img src="assets/icon.png" alt="Icon">
+  <img src="assets/icon.png" alt="Icon" height="543" width="1419">
 </div>
 
-# Phang: A Comprehensive Report Card for Phage Genomes
+# A Comprehensive Report Card for Phage Genomes
+
+<div align="center">
+
+![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![CUDA](https://img.shields.io/badge/CUDA-supported-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![Apple MPS](https://img.shields.io/badge/Apple%20MPS-supported-black?style=flat-square&logo=apple&logoColor=white)
+![Conda](https://img.shields.io/badge/requires-conda-44A833?style=flat-square&logo=anaconda&logoColor=white)
+
+</div>
 
 ## Background
 
@@ -16,6 +26,18 @@ In this repo, we offer an easy-to-use API in Python to support users who prefer 
 
 > [!IMPORTANT]
 > If you have any feedback on how we can improve this pipeline, or wish to suggest new features/tools to add, please let us know, and we'll see what we can do!
+
+## Why Phang?
+
+Phage genomics involves a crowded ecosystem of specialised tools, each with its own Python version requirements, dependency chains, and installation quirks. Phang exists to handle all of that for you.
+
+- **Dependency isolation**: Each tool runs in its own dedicated `conda` environment, so there are no version conflicts to manage. Adding or updating a tool does not risk breaking anything else in the pipeline.
+- **Simple to configure**: All settings live in human-readable YAML files managed with Hydra. You can override a single parameter, swap an entire config file, or restrict the run to a subset of tools entirely from Python or the command line, with no code changes required.
+- **Automatic dependency resolution**: Declare which components you want and Phang works out the rest. If you run `phold`, it will automatically include `pharokka` first since `phold` depends on its output. You never need to think about run order.
+- **Guards against redundant work**: Setup scripts only execute when a required conda environment or database is actually missing. Many tools also skip reprocessing files when outputs are already present, so repeated or partial runs are fast.
+- **Parallelised where possible**: Tools that operate on multiple input files distribute work across CPU cores using Python's `ProcessPoolExecutor`, keeping runtimes shorter on larger datasets.
+- **Extensible by design**: The registry-based, object-oriented architecture makes it straightforward to add new tools. Register a component, add a config schema, write a `Runnable` subclass, and the pipeline picks it up automatically.
+- **Transparent logging**: Every step emits structured logs via `loguru`, covering start, progress, warnings, and completion. When something goes wrong, the logs tell you exactly where and why.
 
 ## Authors
 

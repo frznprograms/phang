@@ -2,4 +2,5 @@ conda_env: "vcontact_env"
 input_dir: "data/"
 output_dir: "output/vcontact/"
 database: "db/vcontact"
-threads: 8
+threads: 16
+max_workers: 1

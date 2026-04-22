@@ -3,5 +3,6 @@ input_dir: "output/pharokka/"
 output_dir: "output/rbpdetect/"
 repo_dir: "tools/rbpdetect"
 model: "db/rbpdetect"
-threads: 8
+threads: 16
+max_workers: 1
 force: false

@@ -42,7 +42,7 @@ class PholdRunner(Runnable):
             logger.warning("No pharokka.gbk files found in input directory!")
             return
 
-        max_workers = min(len(gbk_files), self.config.threads)
+        max_workers = min(len(gbk_files), self.config.max_workers)
         threads_per_job = max(1, self.config.threads // max_workers)
         logger.info(
             f"Running {len(gbk_files)} files | "

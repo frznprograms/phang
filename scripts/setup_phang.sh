@@ -11,7 +11,10 @@ conda run -n phang_env pip install \
     loguru \
     pydantic \
     hydra-core \
-    omegaconf
+    omegaconf \
+    ipykernel \
+    matplotlib \
+    biopython
 
 conda activate phang_env
 

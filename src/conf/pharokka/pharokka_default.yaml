@@ -2,5 +2,6 @@ conda_env: "pharokka_env"
 input_dir: "data/"
 output_dir: "output/pharokka/"
 database: "db/pharokka"
-threads: 8
+threads: 16
+max_workers: 1
 force: true

@@ -2,5 +2,6 @@ conda_env: "defensedetect_env"
 input_dir: "output/pharokka/"
 output_dir: "output/defensedetect/"
 database: "db/defensedetect"
-threads: 8
+threads: 16
+max_workers: 1
 force: true

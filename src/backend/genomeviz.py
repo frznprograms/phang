@@ -293,7 +293,7 @@ if __name__ == "__main__":
     config = GenomeVizConfig(force=True)
     r = GenomeVizRunner(config=config)
     figures = r.run()
-    for stem, fig in figures.items():
-        fig.show()
-    if figures:
-        plt.show()
+    # for stem, fig in figures.items():
+    #     fig.show()
+    # if figures:
+    #     plt.show()

@@ -1,3 +1,4 @@
+import os
 import platform
 import sys
 from pathlib import Path
@@ -7,11 +8,13 @@ from loguru import logger
 
 from src.utils.schemas import MultiFasta, SingleFasta
 
+_MAIN_PID = os.getpid()
+
 
 def run_single(cmd: list[str], file: Path, conda_env: str, timeout: int = 3600) -> None:
-    # Reconfigure loguru in child processes so log messages reach the terminal.
-    logger.remove()
-    logger.add(sys.stderr, colorize=True)
+    if os.getpid() != _MAIN_PID:
+        logger.remove()
+        logger.add(sys.stderr, colorize=True)
 
     cmd = ["conda", "run", "--no-capture-output", "-n", conda_env] + cmd
     try:

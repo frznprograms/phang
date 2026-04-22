@@ -22,18 +22,28 @@ class Pipeline(Runnable):
         components: list[str] | None = None,
         overrides: list[str] | None = None,
     ) -> "Pipeline":
+        logger.debug("build() called.")
         abs_dir = str(Path(config_dir).resolve())
+        logger.debug(f"Loading config from: {abs_dir}")
         cfg = cls._load_config(abs_dir, overrides or [])
-        return cls(cfg=cfg, components=components)
+        logger.debug("Config loaded. Constructing Pipeline...")
+        instance = cls(cfg=cfg, components=components)
+        logger.debug("Pipeline constructed.")
+        return instance
 
     @staticmethod
     def _load_config(config_dir: str, overrides: list[str]) -> DictConfig:
-        # clear cached Hydra configs to prevent conflict
+        logger.debug("Clearing Hydra global state...")
         GlobalHydra.instance().clear()
+        logger.debug("Initialising Hydra config dir...")
         with initialize_config_dir(config_dir=config_dir, version_base=None):
-            return compose(config_name="config", overrides=overrides)
+            logger.debug("Composing config...")
+            cfg = compose(config_name="config", overrides=overrides)
+            logger.debug("Config composed.")
+            return cfg
 
     def _resolve_order(self, selected: list[str]) -> list[str]:
+        logger.debug(f"Resolving execution order for {len(selected)} component(s)...")
         for name in selected:
             if name not in REGISTRY:
                 raise ValueError(f"Unknown component: '{name}'")
@@ -51,8 +61,10 @@ class Pipeline(Runnable):
             _collect(s)
 
         graph = {name: set(REGISTRY[name].requires) for name in needed}
-        order = list(TopologicalSorter(graph).static_order())
-        order.sort(key=lambda n: (order.index(n), REGISTRY[n].priority))
+        logger.debug(f"Checking for dependency cycles across {len(graph)} component(s)...")
+        list(TopologicalSorter(graph).static_order())  # raises CycleError if circular
+        order = sorted(needed, key=lambda n: REGISTRY[n].priority)
+        logger.debug(f"Resolved order: {order}")
         return order
 
     def __init__(
@@ -60,10 +72,13 @@ class Pipeline(Runnable):
         cfg: DictConfig,
         components: list[str] | None = None,
     ) -> None:
+        logger.debug("Pipeline.__init__() called.")
         self.cfg = cfg
         all_names = list(REGISTRY.keys())
         selected = components or cfg.get("components", all_names)
+        logger.debug(f"Selected components: {selected}")
         self.execution_order = self._resolve_order(selected)
+        logger.debug("Pipeline.__init__() complete.")
 
     def _env_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> bool:
         if not meta.conda_env:
@@ -75,6 +90,8 @@ class Pipeline(Runnable):
             return True
         db_path = Path(meta.db_dir)
         return db_path.exists() and any(db_path.iterdir())
+    
+    # TODO: check if output exists as well to avoid running again
 
     def _ensure_ready(self, meta: ComponentMeta, existing_envs: set[str]) -> None:
         env_ok = self._env_ready(meta, existing_envs)

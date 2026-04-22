@@ -6,7 +6,7 @@ This short roadmap describes the future plans for Phang. As the project is still
 
 | Version | Milestone |
 |---------|-----------|
-| v0.1.0  | Fully functional pipeline and setup scripts |
+| v0.1.0  | Functional pipeline and setup scripts |
 | v0.2.0  | Documentation and docstrings complete |
 | v0.3.0  | Testing scripts implemented |
 | v0.4.0  | CI/CD set up |

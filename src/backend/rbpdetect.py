@@ -57,7 +57,7 @@ class RBPDetectRunner(Runnable):
             logger.warning("No .faa files found in input directory!")
             return
 
-        max_workers = min(len(faa_files), self.config.threads)
+        max_workers = min(len(faa_files), self.config.max_workers)
         logger.info(
             f"Running {len(faa_files)} files | "
             f"{max_workers} parallel workers."

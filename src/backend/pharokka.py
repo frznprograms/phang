@@ -39,7 +39,7 @@ class PharokkaRunner(Runnable):
             logger.warning("No fasta files found in input directory!")
             return
 
-        max_workers = min(len(fasta_files), self.config.threads)
+        max_workers = min(len(fasta_files), self.config.max_workers)
         threads_per_job = max(1, self.config.threads // max_workers)
         logger.info(
             f"Running {len(fasta_files)} files | "

@@ -208,13 +208,13 @@ __marimo__/
 
 # AI
 .claude
-AGENTS.md
 
 # MacOS rubbish
 *.DS_Store
 
-# All DBs
+# All DBs and data
 db/
+data/
 
 # Output files
 output/

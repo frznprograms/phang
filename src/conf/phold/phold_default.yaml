@@ -3,4 +3,5 @@ input_dir: "output/pharokka/"
 output_dir: "output/phold/"
 database: "db/phold"
 threads: 8
+max_workers: 1
 force: true

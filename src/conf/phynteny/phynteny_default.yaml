@@ -2,5 +2,6 @@ conda_env: "phynteny_env"
 input_dir: "output/phold/"
 output_dir: "output/phynteny/"
 models: "db/phynteny"
-threads: 8
+threads: 16
+max_workers: 1
 force: true

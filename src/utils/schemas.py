@@ -26,6 +26,7 @@ class PharokkaConfig(BaseModel):
     output_dir: Path = Path("output/pharokka/")
     database: str = "db/pharokka"
     threads: int = 8
+    max_workers: int = 4
     force: bool = True
 
 
@@ -35,6 +36,7 @@ class PholdConfig(BaseModel):
     output_dir: Path = Path("output/phold/")
     database: str = "db/phold"
     threads: int = 8
+    max_workers: int = 1
     force: bool = True
 
 
@@ -44,6 +46,7 @@ class PhyntenyConfig(BaseModel):
     output_dir: Path = Path("output/phynteny/")
     models: str = "db/phynteny"
     threads: int = 8
+    max_workers: int = 2
     force: bool = True
 
 
@@ -55,6 +58,7 @@ class PhaStyleConfig(BaseModel):
     model: str = "neuralbioinfo/PhaStyle-mini"
     batch_size: int = 196
     num_cores: int = 8
+    max_workers: int = 1
     threads: int = 8
 
 
@@ -73,6 +77,7 @@ class VcontactConfig(BaseModel):
     output_dir: Path = Path("output/vcontact/")
     database: str = "db/vcontact"
     threads: int = 8
+    max_workers: int = 2
 
 
 class DefenseDetectConfig(BaseModel):
@@ -81,6 +86,7 @@ class DefenseDetectConfig(BaseModel):
     output_dir: Path = Path("output/defensedetect/")
     database: str = "db/defensedetect"
     threads: int = 8
+    max_workers: int = 4
     force: bool = True
 
 class RBPDetectConfig(BaseModel):
@@ -90,6 +96,7 @@ class RBPDetectConfig(BaseModel):
     repo_dir: Path = Path("tools/rbpdetect")
     model: str = "db/rbpdetect"
     threads: int = 8
+    max_workers: int = 1
     force: bool = False
 
 
