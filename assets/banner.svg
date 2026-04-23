@@ -1,0 +1,19 @@
+<svg width="100%" viewBox="0 0 680 280" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Phang ASCII art banner</title>
+<desc>ASCII art logo for Phang with subtitle: A comprehensive report card for phage genomes</desc>
+<rect width="680" height="280" rx="12" fill="#0f172a"/>
+<text x="148" y="36" text-anchor="start" font-family="monospace" font-size="13" fill="#38bdf8" xml:space="preserve">
+<tspan x="148" dy="0">          $$\</tspan>
+<tspan x="148" dy="1.15em">          $$ |</tspan>
+<tspan x="148" dy="1.15em"> $$$$$$\  $$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$\</tspan>
+<tspan x="148" dy="1.15em">$$  __$$\ $$  __$$\  \____$$\ $$  __$$\ $$  __$$\</tspan>
+<tspan x="148" dy="1.15em">$$ /  $$ |$$ |  $$ | $$$$$$$ |$$ |  $$ |$$ /  $$ |</tspan>
+<tspan x="148" dy="1.15em">$$ |  $$ |$$ |  $$ |$$  __$$ |$$ |  $$ |$$ |  $$ |</tspan>
+<tspan x="148" dy="1.15em">$$$$$$$  |$$ |  $$ |\$$$$$$$ |$$ |  $$ |\$$$$$$$ |</tspan>
+<tspan x="148" dy="1.15em">$$  ____/ \__|  \__| \_______|\__|  \__| \____$$ |</tspan>
+<tspan x="148" dy="1.15em">$$ |                                    $$\   $$ |</tspan>
+<tspan x="148" dy="1.15em">$$ |                                    \$$$$$$  |</tspan>
+<tspan x="148" dy="1.15em">\__|                                     \______/</tspan>
+</text>
+<text x="340" y="250" text-anchor="middle" font-family="monospace" font-size="12" fill="#94a3b8" letter-spacing="1.5">A comprehensive report card for phage genomes</text>
+</svg>
