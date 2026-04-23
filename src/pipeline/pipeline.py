@@ -174,7 +174,7 @@ class Pipeline(Runnable):
                 runner.run()
             except Exception as e:
                 logger.error(f"Failed: {name} — {e}")
-                raise
+                raise # TODO: change to continue once community finds common bugs
 
 
 if __name__ == "__main__":
