@@ -11,7 +11,7 @@ conda env remove -n genomeviz_env -y 2>/dev/null || true
 conda create -n genomeviz_env python=3.10 -y
 
 echo "==> Installing dependencies..."
-conda run -n genomeviz_env pip install \
+conda run -n genomeviz_env python -m pip install \
     biopython \
     matplotlib \
     numpy \

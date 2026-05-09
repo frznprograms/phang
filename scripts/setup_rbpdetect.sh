@@ -11,7 +11,7 @@ conda env remove -n rbpdetect_env -y 2>/dev/null || true
 conda create -n rbpdetect_env python=3.10 -y
 
 echo "==> Installing Python dependencies..."
-conda run -n rbpdetect_env pip install \
+conda run -n rbpdetect_env python -m pip install \
     torch \
     fair-esm \
     scikit-learn \

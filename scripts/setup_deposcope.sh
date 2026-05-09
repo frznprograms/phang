@@ -11,7 +11,7 @@ conda env remove -n deposcope_env -y 2>/dev/null || true
 conda create -n deposcope_env python=3.10 -y
 
 echo "==> Installing Python dependencies..."
-conda run -n deposcope_env pip install \
+conda run -n deposcope_env python -m pip install \
     torch \
     fair-esm \
     biopython \

@@ -8,7 +8,7 @@ conda env remove -n phang_env -y 2>/dev/null || true
 conda create -n phang_env python=3.12 -y
 
 echo "==> Installing Python dependencies..."
-conda run -n phang_env pip install \
+conda run -n phang_env python -m pip install \
     polars \
     loguru \
     pydantic \

@@ -14,7 +14,7 @@ echo "==> Installing runtime dependencies (hmmer, prodigal)..."
 conda install -n defensedetect_env -c bioconda -c conda-forge hmmer prodigal -y
 
 echo "==> Installing DefenseFinder from PyPI..."
-conda run -n defensedetect_env pip install mdmparis-defense-finder
+conda run -n defensedetect_env python -m pip install mdmparis-defense-finder
 
 echo "==> Downloading DefenseFinder models..."
 conda run -n defensedetect_env defense-finder update --models-dir db/defensedetect

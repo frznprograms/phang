@@ -11,10 +11,10 @@ conda env remove -n phabox_env -y 2>/dev/null || true
 conda create -n phabox_env python=3.10 -y
 
 echo "==> Installing PhaBOX from GitHub (avoids diamond 0.9.14 pin)..."
-conda run -n phabox_env pip install git+https://github.com/KennthShang/PhaBOX.git
+conda run -n phabox_env python -m pip install git+https://github.com/KennthShang/PhaBOX.git
 
 echo "==> Installing missing runtime dependencies..."
-conda run -n phabox_env pip install \
+conda run -n phabox_env python -m pip install \
     datasets \
     torch \
     transformers \

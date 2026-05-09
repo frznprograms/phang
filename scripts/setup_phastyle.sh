@@ -11,8 +11,8 @@ conda env remove -n phastyle_env -y 2>/dev/null || true
 conda create -n phastyle_env python=3.12 -y
 
 echo "==> Installing phastyle from GitHub..."
-conda run -n phastyle_env pip install git+https://github.com/nbrg-ppcu/prokbert.git
-conda run -n phastyle_env pip install "transformers<4.46" datasets
+conda run -n phastyle_env python -m pip install git+https://github.com/nbrg-ppcu/prokbert.git
+conda run -n phastyle_env python -m pip install "transformers<4.46" datasets
 
 # echo "==> Cloning PhaStyle repo..."
 # mkdir -p tools

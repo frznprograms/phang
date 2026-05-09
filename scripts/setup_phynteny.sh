@@ -11,13 +11,13 @@ conda env remove -n phynteny_env -y 2>/dev/null || true
 conda create -n phynteny_env python=3.10 -y
 
 echo "==> Installing phynteny from GitHub..."
-conda run -n phynteny_env pip install git+https://github.com/susiegriggo/Phynteny.git
+conda run -n phynteny_env python -m pip install git+https://github.com/susiegriggo/Phynteny.git
 
 echo "==> Pinning setuptools for pkg_resources compatibility..."
-conda run -n phynteny_env pip install --force-reinstall "setuptools<72"
+conda run -n phynteny_env python -m pip install --force-reinstall "setuptools<72"
 
 echo "==> Pinning biopython for SeqFeature.strand compatibility..."
-conda run -n phynteny_env pip install "biopython==1.81"
+conda run -n phynteny_env python -m pip install "biopython==1.81"
 
 echo "==> Installing phynteny models..."
 conda run -n phynteny_env install_models -o db/phynteny
